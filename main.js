@@ -12,7 +12,7 @@ function render(){
  CATEGORIES.forEach(function(c,i){
   var t=pickL(c),a=document.createElement("a"),n=c.href?(c.id==="fruit"&&window.PRODUCTS?PRODUCTS.length:c.count||0):0;
   a.className="cat";a.href=c.href||"soon.html?c="+c.id;a.style.cssText="--a:"+c.from+";--b:"+c.to+";animation-delay:"+(i*.12+.1)+"s";
-  var vis=(c.id==="fruit"&&window.PRODUCTS)?[0,2,5].map(function(k){return'<img class="ph" src="'+(PRODUCTS[k].thumb||PRODUCTS[k].images[0])+'" alt="">'}).join(""):'<span class="big">'+c.emoji+"</span>";
+  var vis=(c.id==="fruit"&&window.PRODUCTS)?[0,2,5].map(function(k){return'<img class="ph" src="'+PRODUCTS[k].images[0]+'" alt="">'}).join(""):'<span class="big">'+c.emoji+"</span>";
   a.innerHTML='<div class="vis">'+vis+'</div><div class="cb"><span class="st'+(c.href?" ok":"")+'">'+(c.href?u.ok:u.soon)+"</span>"+(n?' <span class="st">'+n+u.n+"</span>":"")+'<h3 class="name">'+c.emoji+" "+t.name+'</h3><p class="desc">'+(t.desc||"")+'</p><span class="go">'+u.go+"</span></div>";
   grid.appendChild(a)});
  langBoxes(render)}

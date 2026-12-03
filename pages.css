@@ -1,9 +1,9 @@
 :root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--a:#ff7a2f;--b:#e6397a}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Lao","Noto Sans Thai",sans-serif;line-height:1.5;background:#16071f;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:#fff;font-family:"Prompt","Noto Sans Lao","Noto Sans SC","Noto Sans Thai",system-ui,sans-serif;line-height:1.5;background:#16071f;overflow-x:hidden;-webkit-text-size-adjust:100%}
 .bg{position:fixed;top:0;right:0;bottom:0;left:0;z-index:-2;overflow:hidden;background:linear-gradient(160deg,#1d0830,#2b0f3d 55%,#3a0f3a)}
-.blob{position:absolute;width:60vmax;height:60vmax;border-radius:50%;opacity:.5;animation:drift 18s ease-in-out infinite alternate}
-.b1{background:radial-gradient(circle,var(--a) 0,transparent 66%);top:-22vmax;right:-16vmax}.b2{background:radial-gradient(circle,var(--b) 0,transparent 66%);bottom:-26vmax;left:-20vmax;animation-delay:-7s}
+.blob{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(80px);opacity:.42;animation:drift 18s ease-in-out infinite alternate}
+.b1{background:var(--a);top:-22vmax;right:-16vmax}.b2{background:var(--b);bottom:-26vmax;left:-20vmax;animation-delay:-7s}
 .bg::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;opacity:.55;animation:tw 4s ease-in-out infinite alternate;background-size:220px 220px;background-image:radial-gradient(2px 2px at 25px 40px,#fff,transparent),radial-gradient(1.5px 1.5px at 120px 90px,#fff,transparent),radial-gradient(2px 2px at 180px 170px,#ffd45c,transparent),radial-gradient(1.5px 1.5px at 70px 160px,#fff,transparent)}
 @keyframes drift{to{transform:translate(7vmax,5vmax) scale(1.15)}}@keyframes tw{to{opacity:.2}}
 #fl span{position:fixed;bottom:-70px;z-index:-1;opacity:0;animation:rise linear infinite}
@@ -41,7 +41,7 @@ footer{text-align:center;padding:10px 20px calc(100px + env(safe-area-inset-bott
 footer p{margin:6px 0;opacity:.85}.qr{width:180px;max-width:60%;border-radius:18px;margin:14px auto 6px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.4);z-index:40}
 .sc{min-height:80vh;display:flex;align-items:center;justify-content:center;padding:30px 20px 60px}
-.panel{max-width:560px;width:100%;text-align:center;padding:38px 24px 34px;border-radius:32px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.panel{max-width:560px;width:100%;text-align:center;padding:38px 24px 34px;border-radius:32px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.4)}
 .orb{position:relative;width:150px;height:150px;margin:0 auto 20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:76px;background:radial-gradient(circle,rgba(255,255,255,.28),rgba(255,255,255,.04));animation:bob 3.5s ease-in-out infinite}
 .orb::before,.orb::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:50%;border:2px solid var(--a);animation:pulse 2.8s ease-out infinite}.orb::after{animation-delay:1.4s;border-color:var(--b)}
 @keyframes pulse{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
@@ -52,4 +52,3 @@ footer p{margin:6px 0;opacity:.85}.qr{width:180px;max-width:60%;border-radius:18
 .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
 .acts .go.alt{background:rgba(255,255,255,.14);box-shadow:none;border:1px solid rgba(255,255,255,.35)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-html.lite *{animation:none!important;transition:none!important}html.lite .blob,html.lite #fl,html.lite .bg::after{display:none}
