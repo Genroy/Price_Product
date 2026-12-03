@@ -28,12 +28,13 @@ function cartR(){
  var ul=sheet.querySelector("ul");ul.innerHTML=SEL.length?"":"<li>"+UI[LG].empty+"</li>";
  SEL.forEach(function(i){var li=document.createElement("li"),t=tr(PRODUCTS[i]);li.innerHTML="<span>#"+(i+1)+" "+t[0]+" <small>"+t[1]+"</small></span>";var x=document.createElement("button");x.textContent="✕";x.setAttribute("aria-label","Remove");x.onclick=function(){toggle(i)};li.appendChild(x);ul.appendChild(li)})}
 function send(){var m=msg();if(WA_NUM){window.open("https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(m),"_blank")}else{copy(m);toast(UI[LG].copiedMsg);window.open(WAL,"_blank")}}
+function askHref(i){if(!WA_NUM)return WAL;var t=tr(PRODUCTS[i]);return"https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(UI[LG].head+"\n#"+(i+1)+" "+t[0]+" ("+t[1]+(t[2].length?", "+t[2].join(", "):"")+")")}
 function cards(){
  grid.innerHTML="";
  PRODUCTS.forEach(function(p,i){
   var t=tr(PRODUCTS[i]),c=document.createElement("article");c.className="card";c.dataset.cat=p.cat;c.dataset.q=(t[0]+" "+t[1]+" "+t[2].join(" ")).toLowerCase();c.style.setProperty("--ac",p.color);
   var th=p.images.length>1?'<div class="thumbs">'+p.images.map(function(s,k){return'<button aria-label="'+UI[LG].img+(k+1)+'"'+(k?'':' aria-current="true"')+'><img src="'+s+'" alt="" loading="lazy"></button>'}).join("")+"</div>":"";
-  c.innerHTML='<div class="pic"><div class="trk">'+p.images.map(function(s,k){return"<img src=\""+s+"\" alt=\""+(k?"":t[0])+"\""+(k?" loading=lazy":"")+">"}).join("")+'</div><span class="no">No.'+(i+1)+"</span>"+(t[3]?'<span class="new">'+t[3]+"</span>":"")+"</div>"+th+'<div class="info"><h3>'+t[0]+'</h3><p class="sub">'+t[1]+'</p><div class="specs">'+t[2].map(function(s){return"<span>"+s+"</span>"}).join("")+'</div><div class="acts"><a class="order on" target="_blank" rel="noopener" href="'+WAL+'">'+UI[LG].askNow+'</a><button class="pick"></button></div></div>';
+  c.innerHTML='<div class="pic"><div class="trk">'+p.images.map(function(s,k){return"<img src=\""+s+"\" alt=\""+(k?"":t[0])+"\""+(k?" loading=lazy":"")+">"}).join("")+'</div><span class="no">No.'+(i+1)+"</span>"+(t[3]?'<span class="new">'+t[3]+"</span>":"")+"</div>"+th+'<div class="info"><h3>'+t[0]+'</h3><p class="sub">'+t[1]+'</p><div class="specs">'+t[2].map(function(s){return"<span>"+s+"</span>"}).join("")+'</div><div class="acts"><a class="order on" target="_blank" rel="noopener" href="'+askHref(i)+'">'+UI[LG].askNow+'</a><button class="pick"></button></div></div>';
   var pb=c.querySelector(".pick"),trk=c.querySelector(".trk"),tb=c.querySelectorAll(".thumbs button"),cur=0;pickB(pb,SEL.indexOf(i)>-1);pb.onclick=function(){toggle(i)};
   function mark(k){cur=k;tb.forEach(function(x,j){if(j==k)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current")})}
   trk.addEventListener("scroll",function(){var k=Math.round(trk.scrollLeft/trk.clientWidth);if(k!=cur)mark(k)},{passive:true});
