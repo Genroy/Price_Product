@@ -94,5 +94,12 @@ var PRODUCTS=[
   th:{"name": "ส้ม Navel", "sub": "เบอร์ #64", "specs": ["รสหวานหอม", "น้ำหนัก 16 กก."]},
   lo:{"name": "ໝາກກ້ຽງ Navel", "sub": "ເບີ #64", "specs": ["ຫວານຫອມ", "ນ້ຳໜັກ 16 ກກ."]},
   zh:{"name": "脐橙", "sub": "规格 #64", "specs": ["香甜", "重量 16 公斤"]}
+ },
+ { // No.13
+  cat:"other", color:"#d98a1e",
+  images:["images/13-sweet_potato/1.jpg", "images/13-sweet_potato/2.jpg", "images/13-sweet_potato/3.jpg"],
+  th:{"name": "มันหวานอบแห้ง", "sub": "มันหนึบ", "specs": ["น้ำหนัก 10 กก."]},
+  lo:{"name": "ມັນຫວານອົບແຫ້ງ", "sub": "ມັນໜຽວ", "specs": ["ນ້ຳໜັກ 10 ກກ."]},
+  zh:{"name": "红薯干", "sub": "软糯有嚼劲", "specs": ["重量 10 公斤"]}
  }
 ];
